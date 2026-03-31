@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gorillaz — Site Complet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --yellow: #f5d800;
+    --blue: #1a6bff;
+    --pink: #ff3c78;
+    --green: #00e676;
+    --white: #f0f0e8;
+    --gray: #1c1c1c;
+    --mid: #2a2a2a;
+  }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--black);
+    border-bottom: 2px solid var(--yellow);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 52px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--yellow);
+    letter-spacing: 4px;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--white); text-decoration: none;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 420px;
+    background: linear-gradient(135deg, #0a0a0a 40%, #12122a 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 39px, #1a1a2a 39px, #1a1a2a 40px),
+                repeating-linear-gradient(90deg, transparent, transparent 39px, #1a1a2a 39px, #1a1a2a 40px);
+    opacity: 0.35;
+  }
+  .hero-tag {
+    font-size: 11px; letter-spacing: 4px; color: var(--blue);
+    text-transform: uppercase; margin-bottom: 1rem; position: relative;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 12vw, 120px);
+    letter-spacing: 8px;
+    line-height: 1;
+    color: var(--yellow);
+    position: relative;
+    text-shadow: 4px 4px 0 var(--blue);
+  }
+  .hero-sub {
+    font-size: 13px; color: #888; margin-top: 1.2rem; position: relative;
+    max-width: 480px;
+  }
+  .hero-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px; color: rgba(255,255,255,0.03);
+    position: absolute; bottom: -20px; right: 5%;
+    line-height: 1; pointer-events: none;
+  }
+
+  /* SECTIONS */
+  section { padding: 4rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--yellow); margin-bottom: .5rem;
+  }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; letter-spacing: 3px;
+    color: var(--white); margin-bottom: 1.5rem;
+    border-left: 4px solid var(--yellow); padding-left: 1rem;
+  }
+
+  /* CREATORI */
+  .creators-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .creator-card {
+    background: var(--gray);
+    border: 1px solid #333;
+    border-top: 3px solid var(--blue);
+    padding: 1.5rem;
+    border-radius: 4px;
+  }
+  .creator-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--blue); margin-bottom: .5rem; }
+  .creator-card p { font-size: 13px; color: #aaa; line-height: 1.7; }
+
+  /* PERSONAJE */
+  .chars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .char-card {
+    background: var(--gray);
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 1.2rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s;
+    cursor: default;
+  }
+  .char-card:hover { transform: translateY(-3px); }
+  .char-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .char-2d::before { background: var(--blue); }
+  .char-murdoc::before { background: var(--green); }
+  .char-noodle::before { background: var(--pink); }
+  .char-russel::before { background: var(--yellow); }
+
+  .char-emoji { font-size: 28px; margin-bottom: .5rem; }
+  .char-name { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; }
+  .char-2d .char-name { color: var(--blue); }
+  .char-murdoc .char-name { color: var(--green); }
+  .char-noodle .char-name { color: var(--pink); }
+  .char-russel .char-name { color: var(--yellow); }
+
+  .char-role { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #666; margin-bottom: .7rem; }
+  .char-desc { font-size: 12px; color: #aaa; line-height: 1.6; }
+
+  /* ALBUME */
+  .albums-list { display: flex; flex-direction: column; gap: .8rem; }
+  .album-row {
+    display: grid; grid-template-columns: 60px 1fr auto;
+    align-items: center; gap: 1rem;
+    background: var(--gray);
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: .8rem 1.2rem;
+    transition: background .2s;
+  }
+  .album-row:hover { background: var(--mid); }
+  .album-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; color: var(--yellow);
+    line-height: 1;
+  }
+  .album-info h4 { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1px; color: var(--white); }
+  .album-info p { font-size: 11px; color: #666; }
+  .album-badge {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 2px;
+    background: rgba(245,216,0,0.1); color: var(--yellow); border: 1px solid rgba(245,216,0,0.3);
+    white-space: nowrap;
+  }
+
+  /* MELODII */
+  .songs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+  .song-item {
+    display: flex; align-items: center; gap: .8rem;
+    background: var(--gray); border: 1px solid #2a2a2a;
+    border-radius: 4px; padding: .7rem 1rem;
+    transition: background .2s;
+  }
+  .song-item:hover { background: var(--mid); }
+  .song-num { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: #333; min-width: 28px; }
+  .song-title { font-size: 13px; color: var(--white); }
+  .song-feat { font-size: 10px; color: #666; margin-top: 1px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--gray);
+    border-top: 2px solid var(--yellow);
+    text-align: center;
+    padding: 2rem;
+    font-size: 11px; color: #555;
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  footer span { color: var(--yellow); }
+
+  /* DIVIDER */
+  .divider {
+    max-width: 900px; margin: 0 auto;
+    height: 1px; background: linear-gradient(90deg, transparent, #333, transparent);
+  }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--yellow), var(--blue));
+  }
+  .timeline-item { position: relative; margin-bottom: 1.8rem; padding-left: 1rem; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2rem;
+    top: 6px; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--yellow);
+    box-shadow: 0 0 0 3px var(--black);
+  }
+  .timeline-year { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--yellow); }
+  .timeline-text { font-size: 13px; color: #aaa; line-height: 1.6; }
+
+  /* HAMBURGER BUTTON */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px; height: 2px;
+    background: var(--yellow);
+    border-radius: 2px;
+    transition: transform .25s, opacity .25s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* MOBILE MENU OVERLAY */
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 52px; left: 0; right: 0; bottom: 0;
+    background: var(--black);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    border-top: 1px solid #222;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 4px;
+    color: var(--white); text-decoration: none;
+    transition: color .2s;
+  }
+  .mobile-menu a:hover { color: var(--yellow); }
+
+  @media (max-width: 640px) {
+    /* NAV */
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+
+    /* SECTIONS */
+    section { padding: 2.5rem 1.2rem; }
+    h2 { font-size: 32px; }
+    .section-label { font-size: 9px; }
+
+    /* HERO */
+    .hero { min-height: 300px; padding: 2.5rem 1.2rem; }
+    .hero-year { display: none; }
+    .hero-sub { font-size: 12px; }
+
+    /* GRIDS → 1 columna */
+    .creators-grid,
+    .chars-grid,
+    .songs-grid { grid-template-columns: 1fr; }
+
+    /* ALBUME */
+    .album-row { grid-template-columns: 50px 1fr; }
+    .album-badge { display: none; }
+    .album-year { font-size: 22px; }
+
+    /* TIMELINE */
+    .timeline { padding-left: 1.5rem; }
+    .timeline-item { padding-left: .8rem; }
+
+    /* FOOTER */
+    footer { font-size: 10px; padding: 1.5rem 1rem; letter-spacing: 1px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">GORILLAZ</div>
+  <ul class="nav-links">
+    <li><a href="#istorie">Istorie</a></li>
+    <li><a href="#creatori">Creatori</a></li>
+    <li><a href="#personaje">Personaje</a></li>
+    <li><a href="#albume">Albume</a></li>
+    <li><a href="#melodii">Melodii</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Meniu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#istorie" onclick="closeMenu()">Istorie</a>
+  <a href="#creatori" onclick="closeMenu()">Creatori</a>
+  <a href="#personaje" onclick="closeMenu()">Personaje</a>
+  <a href="#albume" onclick="closeMenu()">Albume</a>
+  <a href="#melodii" onclick="closeMenu()">Melodii</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">&#9654; Virtual Band &middot; Est. 1998</div>
+  <h1>GORILLAZ</h1>
+  <p class="hero-sub">Prima și cea mai de succes trupă virtuală din lume &mdash; muzică reală, personaje animate, univers fictiv.</p>
+  <div class="hero-year">1998</div>
+</div>
+
+<!-- CREATORI -->
+<section id="creatori">
+  <div class="section-label">// Oamenii din spatele benzii desenate</div>
+  <h2>Creatorii</h2>
+  <div class="creators-grid">
+    <div class="creator-card">
+      <h3>Damon Albarn</h3>
+      <p>Muzician, compozitor și producător britanic. Solistul trupei Blur, Albarn a scris și cântat toate melodiile Gorillaz, explorând hip-hop, electronic, dub și world music — stiluri pe care nu le putea folosi cu Blur.</p>
+    </div>
+    <div class="creator-card">
+      <h3>Jamie Hewlett</h3>
+      <p>Ilustrator și designer grafic, co-creatorul benzii desenate Tank Girl. Hewlett a conceput toate cele patru personaje animate, artwork-ul albumelor, videoclipurile și identitatea vizuală a trupei de-a lungul a 25+ ani.</p>
+    </div>
+  </div>
+  <p style="font-size:13px; color:#888; margin-top:1.2rem; line-height:1.7;">
+    Albarn și Hewlett erau colegi de apartament la sfârșitul anilor '90. Uitându-se la MTV și dezgustați de muzica pop comercială a vremii, au decis să creeze o trupă care să ducă conceptul de „imagine fabricată" la absurd maxim — o trupă de desene animate.
+  </p>
+</section>
+<div class="divider"></div>
+
+<!-- ISTORIE -->
+<section id="istorie">
+  <div class="section-label">// Cum a luat naștere legenda</div>
+  <h2>Istoria Trupei</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">1998</div>
+      <div class="timeline-text">Gorillaz este fondată de Damon Albarn și Jamie Hewlett. Conceptul inițial era o trupă numită simplu „Gorilla" — o satiră a trupelor pop fabricate. Primele sesiuni de înregistrare încep la Kong Studios.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2000</div>
+      <div class="timeline-text">Lansarea EP-ului <em>Tomorrow Comes Today</em>, primul release comercial al trupei. Videoclipul introduce publicului pentru prima dată cei patru membri animați.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2001</div>
+      <div class="timeline-text">Albumul de debut <em>Gorillaz</em> este lansat, cu singleul „Clint Eastwood". Albumul se vinde în peste 7 milioane de copii și intră în Cartea Recordurilor Guinness ca cea mai de succes trupă virtuală din lume.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2005</div>
+      <div class="timeline-text">Lansarea albumului <em>Demon Days</em>, considerat de mulți capodopera trupei. „Feel Good Inc." și „DARE" devin hituri mondiale. Albumul se vinde în peste 8 milioane de copii.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2010</div>
+      <div class="timeline-text"><em>Plastic Beach</em> este lansat și Gorillaz headlinează Glastonbury în locul lui U2. <em>The Fall</em> urmează — primul album înregistrat integral pe iPad.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2017–2020</div>
+      <div class="timeline-text">Revenire cu <em>Humanz</em> (2017), <em>The Now Now</em> (2018) și proiectul Song Machine — o serie web cu episoade muzicale — culminând cu <em>Strange Timez</em> (2020).</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2023–2026</div>
+      <div class="timeline-text"><em>Cracker Island</em> (2023) primește recenzii pozitive. <em>The Mountain</em> (2026), inspirat din India, este primit cu aclamație critică generalizată — considerat cel mai puternic album al trupei din ultimii ani.</div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- PERSONAJE -->
+<section id="personaje">
+  <div class="section-label">// Membrii fictivi ai trupei</div>
+  <h2>Personajele</h2>
+  <div class="chars-grid">
+    <div class="char-card char-2d">
+      <div class="char-emoji">&#128065;</div>
+      <div class="char-name">2-D</div>
+      <div class="char-role">Voce &middot; Tastatură &middot; Melodică</div>
+      <div class="char-desc">Stuart „2-D" Pot — solistul cu ochii negri și dinții lipsă. Și-a primit porecla după două accidente auto care i-au produs fracturi orbitale duble. Naiv și visător, vocea îi este redată de Damon Albarn. Are o dependență de analgezice și o pasiune pentru muzica electronică.</div>
+    </div>
+    <div class="char-card char-murdoc">
+      <div class="char-emoji">&#128520;</div>
+      <div class="char-name">Murdoc Niccals</div>
+      <div class="char-role">Bas &middot; Fondator &middot; Lider</div>
+      <div class="char-desc">Satanistul cu pielea verde din Stoke-on-Trent. A vândut sufletul și prenumele mijlociu diavolului pentru succesul trupei. Liderul egocentric și manipulator al Gorillaz, responsabil de întemeierea grupului. Vocea îi este redată de Phil Cornwell.</div>
+    </div>
+    <div class="char-card char-noodle">
+      <div class="char-emoji">&#127928;</div>
+      <div class="char-name">Noodle</div>
+      <div class="char-role">Chitară &middot; Tastatură &middot; Voce</div>
+      <div class="char-desc">O japoneză care a ajuns în trupă la vârsta de 8 ani, livrată într-o cutie FedEx. Maestru al artelor marțiale și virtuoz al chitarei. Inițial vorbea doar japoneză. Trecutul ei misterios, ca fost soldat copil, a fost dezvăluit treptat de-a lungul albumelor.</div>
+    </div>
+    <div class="char-card char-russel">
+      <div class="char-emoji">&#129345;</div>
+      <div class="char-name">Russel Hobbs</div>
+      <div class="char-role">Tobe &middot; Percuție</div>
+      <div class="char-desc">Un american exilat, posedat de spiritele prietenilor săi decedați — ceea ce a inspirat utilizarea colaboratorilor pe albumele Gorillaz. Reprezintă laturile hip-hop ale trupei. Vocea îi este redată de Remi Kabaka Jr., percuționist real al trupei din 2017.</div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ALBUME -->
+<section id="albume">
+  <div class="section-label">// Discografia completă</div>
+  <h2>Albumele</h2>
+  <div class="albums-list">
+    <div class="album-row">
+      <div class="album-year">2001</div>
+      <div class="album-info">
+        <h4>Gorillaz</h4>
+        <p>Debut &middot; Trip-hop, punk, dub, latin — 7 milioane copii vândute</p>
+      </div>
+      <div class="album-badge">Platinum &times;3 UK</div>
+    </div>
+    <div class="album-row">
+      <div class="album-year">2005</div>
+      <div class="album-info">
+        <h4>Demon Days</h4>
+        <p>„Feel Good Inc.", „DARE", „Dirty Harry" — 8 milioane copii</p>
+      </div>
+      <div class="album-badge">Capodoperă</div>
+    </div>
+    <div class="album-row">
+      <div class="album-year">2010</div>
+      <div class="album-info">
+        <h4>Plastic Beach</h4>
+        <p>Temă ecologică &middot; #2 UK și US &middot; 1.4 milioane copii</p>
+      </div>
+      <div class="album-badge">Platinum UK</div>
+    </div>
+    <div class="album-row">
+      <div class="album-year">2010</div>
+      <div class="album-info">
+        <h4>The Fall</h4>
+        <p>Primul album înregistrat integral pe iPad &middot; Gratuit pentru fani</p>
+      </div>
+      <div class="album-badge">Unic</div>
+    </div>
+    <div class="album-row">
+      <div class="album-year">2017</div>
+      <div class="album-info">
+        <h4>Humanz</h4>
+        <p>Revenire după 5 ani &middot; Colaborări masive &middot; #2 UK și US</p>
+      </div>
+      <div class="album-badge">650k copii</div>
+    </div>
+    <div class="album-row">
+      <div class="album-year">2018</div>
+      <div class="album-info">
+        <h4>The Now Now</h4>
+        <p>Mai introspectiv &middot; #5 UK &middot; #4 US &middot; Solo Albarn</p>
+      </div>
+      <div class="album-badge">330k copii</div>
+    </div>
+    <div class="album-row">
+      <div class="album-year">2020</div>
+      <div class="album-info">
+        <h4>Song Machine, Season One</h4>
+        <p>Proiect web-serie &middot; Episoade cu artiști diferiți</p>
+      </div>
+      <div class="album-badge">Inovator</div>
+    </div>
+    <div class="album-row">
+      <div class="album-year">2023</div>
+      <div class="album-info">
+        <h4>Cracker Island</h4>
+        <p>Rafinat, apreciat &middot; Stil clasic Gorillaz modernizat</p>
+      </div>
+      <div class="album-badge">Recenzii pozitive</div>
+    </div>
+    <div class="album-row">
+      <div class="album-year">2026</div>
+      <div class="album-info">
+        <h4>The Mountain</h4>
+        <p>Inspirat din India &middot; Aclamație critică generalizată</p>
+      </div>
+      <div class="album-badge">Cel mai nou</div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- MELODII -->
+<section id="melodii">
+  <div class="section-label">// Cele mai cunoscute piese</div>
+  <h2>Melodii Celebre</h2>
+  <div class="songs-grid">
+    <div class="song-item">
+      <div class="song-num">01</div>
+      <div>
+        <div class="song-title">Clint Eastwood</div>
+        <div class="song-feat">feat. Del the Funky Homosapien &middot; 2001</div>
+      </div>
+    </div>
+    <div class="song-item">
+      <div class="song-num">02</div>
+      <div>
+        <div class="song-title">Feel Good Inc.</div>
+        <div class="song-feat">feat. De La Soul &middot; 2005</div>
+      </div>
+    </div>
+    <div class="song-item">
+      <div class="song-num">03</div>
+      <div>
+        <div class="song-title">DARE</div>
+        <div class="song-feat">feat. Shaun Ryder &middot; 2005 &middot; #1 UK</div>
+      </div>
+    </div>
+    <div class="song-item">
+      <div class="song-num">04</div>
+      <div>
+        <div class="song-title">19-2000</div>
+        <div class="song-feat">Gorillaz &middot; 2001</div>
+      </div>
+    </div>
+    <div class="song-item">
+      <div class="song-num">05</div>
+      <div>
+        <div class="song-title">Dirty Harry</div>
+        <div class="song-feat">feat. Bootie Brown &middot; 2005</div>
+      </div>
+    </div>
+    <div class="song-item">
+      <div class="song-num">06</div>
+      <div>
+        <div class="song-title">Stylo</div>
+        <div class="song-feat">feat. Bobby Womack, Mos Def &middot; 2010</div>
+      </div>
+    </div>
+    <div class="song-item">
+      <div class="song-num">07</div>
+      <div>
+        <div class="song-title">On Melancholy Hill</div>
+        <div class="song-feat">Plastic Beach &middot; 2010</div>
+      </div>
+    </div>
+    <div class="song-item">
+      <div class="song-num">08</div>
+      <div>
+        <div class="song-title">Saturnz Barz</div>
+        <div class="song-feat">feat. Popcaan &middot; 2017</div>
+      </div>
+    </div>
+    <div class="song-item">
+      <div class="song-num">09</div>
+      <div>
+        <div class="song-title">Strobelite</div>
+        <div class="song-feat">feat. Peven Everett &middot; 2017</div>
+      </div>
+    </div>
+    <div class="song-item">
+      <div class="song-num">10</div>
+      <div>
+        <div class="song-title">Strange Timez</div>
+        <div class="song-feat">feat. Robert Smith &middot; 2020</div>
+      </div>
+    </div>
+    <div class="song-item">
+      <div class="song-num">11</div>
+      <div>
+        <div class="song-title">Cracker Island</div>
+        <div class="song-feat">feat. Thundercat &middot; 2023</div>
+      </div>
+    </div>
+    <div class="song-item">
+      <div class="song-num">12</div>
+      <div>
+        <div class="song-title">Rock the House</div>
+        <div class="song-feat">feat. Del &middot; 2001</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Gorillaz &middot; <span>1998 &ndash; prezent</span> &middot; Cea mai de succes trupă virtuală din lume</p>
+  <p style="margin-top:.4rem; font-size:10px;">Damon Albarn &middot; Jamie Hewlett &middot; Kong Studios</p>
+</footer>
+
+<script>
+  var btn = document.getElementById('hamburger');
+  var menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', function() {
+    btn.classList.toggle('open');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  });
+  function closeMenu() {
+    btn.classList.remove('open');
+    menu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+</script>
+</body>
+</html>
